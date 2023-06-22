@@ -31,9 +31,12 @@ This works the same for directory and file options.
 Connect the `filesystem_context_menu_item_clicked` signal to a function that takes 1 argument, let's name it `item` as an example.
 Then, use `item.get_string_id()` to get the 
 
-Example:
+## Full example
 ```gdscript
 func _enter_tree():
+	register_fs_file_context_option("Show image", "show_image", load("res://icon.svg"), ["png","jpg","jpeg","bmp"])
+	register_fs_dir_context_option("Is this a directory?", "is_dir")
+
 	filesystem_context_menu_item_clicked.connect(_clicked)
 
 func _fs_context_option_clicked(item):
