@@ -15,7 +15,7 @@ To register a context option that will apply only to files use:
 `register_fs_file_context_option(<label:String>, [ID:String], [icon:Texture2D], [allowed_types:PackedStringArray])`.  
 Example:
 ```gdscript
-register_fs_file_context_option("Show image", "show_image", load("res://icon.svg"), ["png","jpg","jpeg","bmp"])
+register_fs_file_context_option("Show image", "show_image", load("res://icon.svg"), ["png","jpg","jpeg","bmp","svg"])
 ```
 
 ### Directory options
@@ -34,7 +34,7 @@ Then, use `item.get_string_id()` to get the
 ## Full example
 ```gdscript
 func _enter_tree():
-	register_fs_file_context_option("Show image", "show_image", load("res://icon.svg"), ["png","jpg","jpeg","bmp"])
+	register_fs_file_context_option("Show image", "show_image", load("res://icon.svg"), ["png","jpg","jpeg","bmp","svg"])
 	register_fs_dir_context_option("Is this a directory?", "is_dir")
 
 	filesystem_context_menu_item_clicked.connect(_fs_context_option_clicked)
