@@ -1,0 +1,48 @@
+Currently, you can add custom options to FileSystemDock and SceneTreeDock context menu.
+# FileSystemDock
+You will need these methods:
+- `register_fs_dir_context_option()`
+- `register_fs_file_context_option()`
+
+And the `filesystem_context_menu_item_clicked` signal.  
+
+**Do not use `add_fs_context_menu_item()` and `add_fs_context_menu_icon_item()` since they are not permanent since Godot clears and re-adds the options each time you open it** 
+
+## Registering
+If `ID` wasn't specified, it will be generated from the label hash
+### File options
+To register a context option that will apply only to files use:   
+`register_fs_file_context_option(<label:String>, [ID:String], [icon:Texture2D], [allowed_types:PackedStringArray])`.  
+Example:
+```gdscript
+register_fs_file_context_option("Show image", "show_image", load("res://icon.svg"), ["png","jpg","jpeg","bmp"])
+```
+
+### Directory options
+To register a context option that will apply only to directories use:  
+`register_fs_dir_context_option(<label:String>, [ID:String], [icon:Texture2D])`.  
+Example:
+```gdscript
+register_fs_dir_context_option("Is this a directory?", "is_dir")
+```
+
+## Detecting
+This works the same for directory and file options.
+Connect the `filesystem_context_menu_item_clicked` signal to a function that takes 1 argument, let's name it `item` as an example.
+Then, use `item.get_string_id()` to get the 
+
+Example:
+```gdscript
+func _enter_tree():
+	filesystem_context_menu_item_clicked.connect(_clicked)
+
+func _fs_context_option_clicked(item):
+	match item.get_string_id():
+		"show_image":
+			OS.shell_open(get_fs_selected_path())
+			print("Showing image")
+
+		"is_dir":
+			OS.alert("yes it is")
+
+```
