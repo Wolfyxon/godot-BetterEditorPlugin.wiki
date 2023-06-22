@@ -8,6 +8,8 @@ And the `filesystem_context_menu_item_clicked` signal.
 
 **Do not use `add_fs_context_menu_item()` and `add_fs_context_menu_icon_item()` since they are not permanent since Godot clears and re-adds the options each time you open it** 
 
+Also see https://github.com/Wolfyxon/godot-BetterEditorPlugin/blob/main/examples/OpenInTerminal/OpenInTerminal.gd
+
 ## Registering
 If `ID` wasn't specified, it will be generated from the label hash
 ### File options
