@@ -37,7 +37,7 @@ func _enter_tree():
 	register_fs_file_context_option("Show image", "show_image", load("res://icon.svg"), ["png","jpg","jpeg","bmp"])
 	register_fs_dir_context_option("Is this a directory?", "is_dir")
 
-	filesystem_context_menu_item_clicked.connect(_clicked)
+	filesystem_context_menu_item_clicked.connect(_fs_context_option_clicked)
 
 func _fs_context_option_clicked(item):
 	match item.get_string_id():
