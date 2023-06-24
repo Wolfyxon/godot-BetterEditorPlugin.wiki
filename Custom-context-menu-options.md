@@ -1,4 +1,5 @@
-Currently, you can add custom options to FileSystemDock and SceneTreeDock context menu.
+Currently, you can add custom options to FileSystemDock and SceneTreeDock context menu.  
+**Warning:** This system is not 100% stable and often causes to also trigger the built-in Godot options when calling a custom one. 
 # FileSystemDock
 You will need these methods:
 - `register_fs_dir_context_option()`
