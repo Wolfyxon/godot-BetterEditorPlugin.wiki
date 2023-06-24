@@ -1,1 +1,2 @@
 # Welcome to the godot-BetterEditorPlugin wiki!
+Here you can find some tutorials and examples of the usage of the class. However not everything is documented since all the methods contain descriptions that can be accesses with **Search Help** in the Godot script editor. Only complex things will be documented. 
