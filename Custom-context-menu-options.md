@@ -53,7 +53,7 @@ func _fs_context_option_clicked(item):
 ```
 
 # SceneTreeDock
-You will need the `register_node_context_option()` method and the `scene_tree_dock_context_menu_item_clicked` signal.
+You will need the `register_node_context_option()` method and the `node_context_menu_item_clicked` signal.
 ## Registering
 To register a node context menu option use:
 `register_node_context_option(<label:String>, [id:String], [icon:Texture2D], [allowed_classes])`.  
@@ -68,7 +68,7 @@ Then, use `item.get_string_id()` to get the specified ID.
 ```gdscript
 func _enter_tree():
     register_node_context_option("Drink", "drink_sprite", load("res://sprite_icon.png"), ["Sprite2D","Sprite3D"])
-    scene_tree_dock_context_menu_item_clicked.connect(_node_option_clicked)  
+    node_context_menu_item_clicked.connect(_node_option_clicked)  
 
 func _node_option_clicked(item):
     if item.get_string_id() === "drink_sprite":
