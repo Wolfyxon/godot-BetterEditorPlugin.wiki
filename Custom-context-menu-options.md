@@ -15,6 +15,7 @@ Also see https://github.com/Wolfyxon/godot-BetterEditorPlugin/blob/main/examples
 ### File options
 To register a context option that will apply only to files use:   
 `register_fs_file_context_option(<label:String>, [ID:String], [icon:Texture2D], [allowed_types:PackedStringArray])`.  
+If `allowed_types` is empty or not specified, all file extensions will be accepted.  
 Example:
 ```gdscript
 register_fs_file_context_option("Show image", "show_image", load("res://icon.svg"), ["png","jpg","jpeg","bmp","svg"])
@@ -57,7 +58,7 @@ You will need the `register_node_context_option()` method and the `node_context_
 ## Registering
 To register a node context menu option use:
 `register_node_context_option(<label:String>, [id:String], [icon:Texture2D], [allowed_classes])`.  
-Example:
+If `allowed_classes` is empty or unspecified, all node classes will be accepted.
 ```gdscript
 register_node_context_option("Drink", "drink_sprite", load("res://sprite_icon.png"), ["Sprite2D","Sprite3D"])
 ```
